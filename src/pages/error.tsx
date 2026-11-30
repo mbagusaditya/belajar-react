@@ -19,7 +19,7 @@ function ErrorPage() {
 
   return (
     <div className="flex justify-center min-h-screen items-center bg-special-mainBg flex-col">
-      <Logo />
+      <Logo variant="primary" />
       <h1 className="text-2xl font-bold mt-3 mb-1">Sorry,</h1>
       <p>
         {statusCode} | {errorMessage}
