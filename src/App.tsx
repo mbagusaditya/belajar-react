@@ -1,5 +1,6 @@
 import './App.css';
 import PageDashboard from './latihan/pages/PageDashboard';
+import DashboardPage from './pages/dashboard';
 import ErrorPage from './pages/error';
 import SignInPage from './pages/signIn';
 import SignUpPage from './pages/signUp';
@@ -20,6 +21,10 @@ function App() {
             Register
           </Link>
           |
+          <Link to="/dashboard" className="p-2 m-5 bg-primary text-white">
+            Dashboard
+          </Link>
+          |
           <Link to="/latihan" className="p-2 m-5 bg-primary text-white">
             Latihan
           </Link>
@@ -29,6 +34,14 @@ function App() {
     {
       path: '/login',
       element: <SignInPage />,
+    },
+    {
+      path: '/register',
+      element: <SignUpPage />,
+    },
+    {
+      path: '/dashboard',
+      element: <DashboardPage />,
     },
     {
       path: '/register',
