@@ -1,5 +1,6 @@
 import './App.css';
 import PageDashboard from './latihan/pages/PageDashboard';
+import BalancePage from './pages/balance';
 import DashboardPage from './pages/dashboard';
 import ErrorPage from './pages/error';
 import SignInPage from './pages/signIn';
@@ -42,6 +43,10 @@ function App() {
     {
       path: '/dashboard',
       element: <DashboardPage />,
+    },
+    {
+      path: '/balance',
+      element: <BalancePage />,
     },
     {
       path: '/register',
