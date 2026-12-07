@@ -1,5 +1,6 @@
 import React from 'react';
 import Icon from './components/Elements/Icon';
+import type { DatasetProps } from './components/Elements/chartConfig';
 
 export interface BillItem {
   id: number;
@@ -32,6 +33,76 @@ export interface TransactionItem {
   type: 'Expense' | 'Revenue';
   icon: React.ReactNode;
 }
+
+export interface BalanceItem {
+  id: number;
+  bankName: string;
+  branchName: string;
+  accountType: string;
+  accountNumber: string;
+  balance: number;
+  logo: React.ReactNode;
+}
+
+export interface GoalData {
+  id: number;
+  presentAmount: number;
+  targetAmount: number;
+}
+
+export const balances: BalanceItem[] = [
+  {
+    id: 1,
+    bankName: 'Master Card',
+    branchName: '',
+    accountType: 'Credit Card',
+    accountNumber: '3388 4556 8860 8***',
+    balance: 25000,
+    logo: <Icon.Mastercard size={40} />,
+  },
+  {
+    id: 2,
+    bankName: 'AB Bank Ltd.',
+    branchName: 'Park Street Branch',
+    accountType: 'Checking',
+    accountNumber: '693 456 69 9****',
+    balance: 25000,
+    logo: <Icon.Visa size={40} />,
+  },
+  {
+    id: 3,
+    bankName: 'Brac Bank Ltd',
+    branchName: '',
+    accountType: 'Saving',
+    accountNumber: '133 456 886 8****',
+    balance: 25000,
+    logo: '',
+  },
+  {
+    id: 4,
+    bankName: 'AB Bank Ltd',
+    branchName: '',
+    accountType: 'Investment',
+    accountNumber: '698 456 866 2****',
+    balance: 25000,
+    logo: '',
+  },
+  {
+    id: 5,
+    bankName: 'Loan',
+    branchName: '',
+    accountType: 'City Bank Ltd',
+    accountNumber: '363 456 896 6****',
+    balance: 25000,
+    logo: '',
+  },
+];
+
+export const goals: GoalData = {
+  id: 1,
+  presentAmount: 12500,
+  targetAmount: 20000,
+};
 
 export const bills: BillItem[] = [
   {
@@ -223,3 +294,55 @@ export const transactions: TransactionItem[] = [
     icon: <Icon.Other />,
   },
 ];
+
+export const expensesStatistics: DatasetProps = {
+  dataKey: 'date',
+  series: [
+    { dataKey: 'amountThisWeek', label: 'This Week', color: '#E8E8E8' },
+    { dataKey: 'amountLastWeek', label: 'Last Week', color: '#299D91' },
+  ],
+  data: [
+    {
+      id: 1,
+      date: '17 Sun',
+      amountThisWeek: 25000,
+      amountLastWeek: 50000,
+    },
+    {
+      id: 2,
+      date: '18 Mon',
+      amountThisWeek: 50000,
+      amountLastWeek: 10000,
+    },
+    {
+      id: 3,
+      date: '19 Tue',
+      amountThisWeek: 10000,
+      amountLastWeek: 50000,
+    },
+    {
+      id: 4,
+      date: '20 Wed',
+      amountThisWeek: 50000,
+      amountLastWeek: 50000,
+    },
+    {
+      id: 5,
+      date: '21 Thu',
+      amountThisWeek: 50000,
+      amountLastWeek: 10000,
+    },
+    {
+      id: 6,
+      date: '22 Fri',
+      amountThisWeek: 25000,
+      amountLastWeek: 10000,
+    },
+    {
+      id: 7,
+      date: '23 Sat',
+      amountThisWeek: 50000,
+      amountLastWeek: 10000,
+    },
+  ],
+};
