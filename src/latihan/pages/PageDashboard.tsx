@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import TemplateMain from '../templates/TemplateMain';
 import AtomCard from '../atoms/AtomCard';
 import DotsMobileStepper from '../atoms/DotsMobileStepper';
