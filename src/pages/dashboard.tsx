@@ -1,10 +1,14 @@
 import Card from '../components/Elements/Card';
 import MainLayout from '../components/Layouts/MainLayout';
+import CardUpcomingBill from '../components/Fragments/CardUpcomingBill';
+import CardRecentTransaction from '../components/Fragments/CardRecentTransaction';
+import CardExpenseBreakdown from '../components/Fragments/CardExpenseBreakdown';
+import { transactions, bills, expensesBreakdowns } from '../data';
 
 function DashboardPage() {
   return (
     <MainLayout>
-      <div className="grid sm:grid-cols-12 sm:grid-rows-3 gap-6">
+      <div className="grid sm:grid-cols-12 gap-6">
         <div className="sm:col-span-4">
           <Card
             title="Total Balance"
@@ -18,18 +22,10 @@ function DashboardPage() {
           />
         </div>
         <div className="sm:col-span-4">
-          <Card
-            title="Upcoming Bill"
-            link="/bill"
-            desc="Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi, autem porro asperiores numquam sed veritatis debitis beatae amet laboriosam fuga pariatur sapiente suscipit culpa facere voluptatem. Repellat asperiores doloribus earum!"
-          />
+          <CardUpcomingBill data={bills} />
         </div>
         <div className="sm:col-span-4 sm:row-span-2">
-          <Card
-            title="Recent Transactions"
-            link="/transactions"
-            desc="Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi, autem porro asperiores numquam sed veritatis debitis beatae amet laboriosam fuga pariatur sapiente suscipit culpa facere voluptatem. Repellat asperiores doloribus earum!"
-          />
+          <CardRecentTransaction data={transactions} />
         </div>
         <div className="sm:col-span-8">
           <Card
@@ -38,10 +34,7 @@ function DashboardPage() {
           />
         </div>
         <div className="sm:col-span-8">
-          <Card
-            title="Expenses Breakdown"
-            desc="Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi, autem porro asperiores numquam sed veritatis debitis beatae amet laboriosam fuga pariatur sapiente suscipit culpa facere voluptatem. Repellat asperiores doloribus earum!"
-          />
+          <CardExpenseBreakdown data={expensesBreakdowns} />
         </div>
       </div>
     </MainLayout>
