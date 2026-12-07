@@ -5,11 +5,14 @@ import Button from '@mui/material/Button';
 import KeyboardArrowLeft from '@mui/icons-material/KeyboardArrowLeft';
 import KeyboardArrowRight from '@mui/icons-material/KeyboardArrowRight';
 
-export default function DotsMobileStepper(props) {
-  const theme = useTheme();
-  const [activeStep, setActiveStep] = React.useState(0);
+interface DotsMobileStepperProps {
+  data: React.ReactNode[];
+}
 
-  const { data } = props;
+export default function DotsMobileStepper({ data }: DotsMobileStepperProps) {
+  const theme = useTheme();
+  const [activeStep, setActiveStep] = React.useState<number>(0);
+
   const steps = data.length;
 
   const handleNext = () => {
@@ -22,7 +25,7 @@ export default function DotsMobileStepper(props) {
 
   const nextButtonRef = React.useRef<HTMLButtonElement | null>(null);
   const backButtonRef = React.useRef<HTMLButtonElement | null>(null);
-  const previousActiveStepRef = React.useRef(activeStep);
+  const previousActiveStepRef = React.useRef<number>(activeStep);
 
   // Manage focus when the active step changes.
   React.useEffect(() => {
@@ -38,7 +41,12 @@ export default function DotsMobileStepper(props) {
       // If the user is going to the last step, focus the "Back" button.
       backButtonRef.current?.focus();
     }
-  }, [activeStep]);
+  }, [activeStep, steps]);
+
+  // Penanganan aman jika array data kosong
+  if (steps === 0) {
+    return null;
+  }
 
   return (
     <>
@@ -65,7 +73,7 @@ export default function DotsMobileStepper(props) {
           <Button
             size="small"
             onClick={handleNext}
-            disabled={activeStep === data.length - 1}
+            disabled={activeStep === steps - 1}
             ref={nextButtonRef}
             sx={{ color: 'black' }}
           >

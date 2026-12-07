@@ -1,7 +1,20 @@
 import { BarChart } from '@mui/x-charts/BarChart';
 
-function valueFormatter(value: number | null) {
-  return `${value}mm`;
+export interface RainfallData {
+  month: string;
+  london: number;
+  paris: number;
+  newYork: number;
+  seoul: number;
+  [key: string]: string | number;
+}
+
+interface BarsDatasetProps {
+  data: RainfallData[];
+}
+
+function valueFormatter(value: number | null): string {
+  return value !== null ? `${value}mm` : '';
 }
 
 const chartSetting = {
@@ -14,13 +27,12 @@ const chartSetting = {
   height: 300,
 };
 
-export default function BarsDataset(props) {
-  const { data } = props;
-
+// 3. Terapkan tipe ke parameter props
+export default function BarsDataset({ data }: BarsDatasetProps) {
   return (
     <BarChart
       dataset={data}
-      xAxis={[{ dataKey: 'month' }]}
+      xAxis={[{ dataKey: 'month', scaleType: 'band' }]}
       series={[
         {
           dataKey: 'london',
