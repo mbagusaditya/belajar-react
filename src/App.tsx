@@ -1,11 +1,14 @@
 import './App.css';
-import PageDashboard from './latihan/pages/PageDashboard';
+// import PageDashboard from './latihan/pages/PageDashboard';
+import Parent from './latihan/Parent';
 import BalancePage from './pages/balance';
 import DashboardPage from './pages/dashboard';
 import ErrorPage from './pages/error';
 import SignInPage from './pages/signIn';
 import SignUpPage from './pages/signUp';
 import { createBrowserRouter, Link, RouterProvider } from 'react-router-dom';
+
+import { CounterContextProvider } from './context/counterContext';
 
 function App() {
   const myRouter = createBrowserRouter([
@@ -54,7 +57,12 @@ function App() {
     },
     {
       path: '/latihan',
-      element: <PageDashboard />,
+      // element: <PageDashboard />,
+      element: (
+        <CounterContextProvider>
+          <Parent />
+        </CounterContextProvider>
+      ),
     },
   ]);
 
