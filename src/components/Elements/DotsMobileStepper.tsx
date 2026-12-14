@@ -4,6 +4,7 @@ import MobileStepper from '@mui/material/MobileStepper';
 import Button from '@mui/material/Button';
 import KeyboardArrowLeft from '@mui/icons-material/KeyboardArrowLeft';
 import KeyboardArrowRight from '@mui/icons-material/KeyboardArrowRight';
+import { useTheme as useThemeContext } from './../../context/themeContext';
 
 interface DotsMobileStepperProps {
   data: React.ReactNode[];
@@ -12,7 +13,9 @@ interface DotsMobileStepperProps {
 export default function DotsMobileStepper(props: DotsMobileStepperProps) {
   const { data } = props;
 
-  const theme = useTheme();
+  const { theme } = useThemeContext();
+
+  const muiTheme = useTheme();
   const [activeStep, setActiveStep] = React.useState<number>(0);
 
   const handleNext = () => {
@@ -36,7 +39,7 @@ export default function DotsMobileStepper(props: DotsMobileStepperProps) {
             backgroundColor: 'darkgray',
           },
           '& .MuiMobileStepper-dotActive': {
-            backgroundColor: '#299D91',
+            backgroundColor: theme.color,
           },
         }}
         nextButton={
@@ -47,7 +50,7 @@ export default function DotsMobileStepper(props: DotsMobileStepperProps) {
             sx={{ color: 'black' }}
           >
             Next
-            {theme.direction === 'rtl' ? (
+            {muiTheme.direction === 'rtl' ? (
               <KeyboardArrowLeft />
             ) : (
               <KeyboardArrowRight />
@@ -56,7 +59,7 @@ export default function DotsMobileStepper(props: DotsMobileStepperProps) {
         }
         backButton={
           <Button size="small" onClick={handleBack} disabled={activeStep === 0}>
-            {theme.direction === 'rtl' ? (
+            {muiTheme.direction === 'rtl' ? (
               <KeyboardArrowRight />
             ) : (
               <KeyboardArrowLeft />

@@ -1,5 +1,6 @@
 import { BarChart, type BarSeries } from '@mui/x-charts/BarChart';
 import { type DatasetElementType } from '@mui/x-charts/internals';
+import { useTheme } from '../../context/themeContext';
 
 const chartSetting = {
   height: 300,
@@ -35,12 +36,19 @@ interface BarsDatasetProps {
 
 export default function BarsDataset(props: BarsDatasetProps) {
   const { dataset } = props;
+  const { theme } = useTheme();
+
+  const expensesSeries = dataset.series.map((item) => {
+    return item.dataKey === 'amountLastWeek'
+      ? { ...item, color: theme.color }
+      : item;
+  });
 
   return (
     <BarChart
       dataset={dataset.data}
       xAxis={[{ dataKey: dataset.dataKey, categoryGapRatio: 0.5 }]}
-      series={dataset.series}
+      series={expensesSeries}
       {...chartSetting}
     />
   );
