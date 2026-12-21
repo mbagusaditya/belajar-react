@@ -8,13 +8,7 @@ type Props = {
 } & InputHTMLAttributes<HTMLInputElement>;
 
 function Input(props: Props) {
-  const {
-    id,
-    icon,
-    backgroundColor,
-    border = 'border-gray-03',
-    ...rest
-  } = props;
+  const { id, backgroundColor, border = 'border-gray-03', ...rest } = props;
 
   return (
     <>

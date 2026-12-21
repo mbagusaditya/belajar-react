@@ -9,6 +9,7 @@ import SignUpPage from './pages/signUp';
 import { createBrowserRouter, Link, RouterProvider } from 'react-router-dom';
 
 import { CounterContextProvider } from './context/counterContext';
+import Form from './latihan/Form';
 
 function App() {
   const myRouter = createBrowserRouter([
@@ -31,6 +32,10 @@ function App() {
           |
           <Link to="/latihan" className="p-2 m-5 bg-primary text-white">
             Latihan
+          </Link>
+          |
+          <Link to="/form" className="p-2 m-5 bg-primary text-white">
+            Form
           </Link>
         </div>
       ),
@@ -63,6 +68,11 @@ function App() {
           <Parent />
         </CounterContextProvider>
       ),
+    },
+    {
+      path: '/latihan',
+      // element: <PageDashboard />,
+      element: <Form />,
     },
   ]);
 
