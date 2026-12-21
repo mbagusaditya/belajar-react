@@ -1,13 +1,26 @@
+import { useState, type SubmitEventHandler } from 'react';
 import LabeledInput from '../Elements/LabeledInput';
 import Button from '../Elements/Button';
 import CheckBox from '../Elements/CheckBox';
 
-export default function FormSignIn() {
+interface FormSignInProps {
+  onSubmit: (email: string, password: string) => void | Promise<void>;
+}
+
+export default function FormSignIn({ onSubmit }: FormSignInProps) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  const handleSubmit: SubmitEventHandler<HTMLFormElement> = (e) => {
+    e.preventDefault();
+    void onSubmit(email, password);
+  };
+
   return (
     <>
       {/* form start */}
       <div className="mt-12">
-        <form action="" className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <LabeledInput
               label="Email Address"
@@ -15,6 +28,8 @@ export default function FormSignIn() {
               type="email"
               placeholder="hello@example.com"
               name="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
             />
           </div>
 
@@ -25,6 +40,8 @@ export default function FormSignIn() {
               placeholder="************"
               name="password"
               id="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
             />
           </div>
 
@@ -37,7 +54,7 @@ export default function FormSignIn() {
             />
           </div>
 
-          <Button>Login</Button>
+          <Button type="submit">Login</Button>
         </form>
       </div>
       {/* form end */}

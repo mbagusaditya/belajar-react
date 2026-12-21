@@ -6,10 +6,33 @@ import DashboardPage from './pages/dashboard';
 import ErrorPage from './pages/error';
 import SignInPage from './pages/signIn';
 import SignUpPage from './pages/signUp';
-import { createBrowserRouter, Link, RouterProvider } from 'react-router-dom';
+import {
+  createBrowserRouter,
+  Link,
+  Navigate,
+  RouterProvider,
+} from 'react-router-dom';
+import type { ReactNode } from 'react';
 
+import { useAuth } from './context/authContext';
 import { CounterContextProvider } from './context/counterContext';
 import Form from './latihan/Form';
+
+interface GuardProps {
+  children: ReactNode;
+}
+
+const RequireAuth = ({ children }: GuardProps) => {
+  const { user } = useAuth();
+  if (!user) return <Navigate to="/login" replace />;
+  return <>{children}</>;
+};
+
+const NotRequireAuth = ({ children }: GuardProps) => {
+  const { user } = useAuth();
+  if (user) return <Navigate to="/" replace />;
+  return <>{children}</>;
+};
 
 function App() {
   const myRouter = createBrowserRouter([
@@ -42,23 +65,35 @@ function App() {
     },
     {
       path: '/login',
-      element: <SignInPage />,
+      element: (
+        <NotRequireAuth>
+          <SignInPage />
+        </NotRequireAuth>
+      ),
     },
     {
       path: '/register',
-      element: <SignUpPage />,
+      element: (
+        <NotRequireAuth>
+          <SignUpPage />
+        </NotRequireAuth>
+      ),
     },
     {
       path: '/dashboard',
-      element: <DashboardPage />,
+      element: (
+        <RequireAuth>
+          <DashboardPage />
+        </RequireAuth>
+      ),
     },
     {
       path: '/balance',
-      element: <BalancePage />,
-    },
-    {
-      path: '/register',
-      element: <SignUpPage />,
+      element: (
+        <RequireAuth>
+          <BalancePage />
+        </RequireAuth>
+      ),
     },
     {
       path: '/latihan',
@@ -70,8 +105,7 @@ function App() {
       ),
     },
     {
-      path: '/latihan',
-      // element: <PageDashboard />,
+      path: '/form',
       element: <Form />,
     },
   ]);

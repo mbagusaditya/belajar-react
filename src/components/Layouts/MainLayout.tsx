@@ -3,8 +3,11 @@ import Logo from '../Elements/Logo';
 import Input from '../Elements/Input';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import Icon from '../Elements/Icon';
-import { Link, NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { useTheme } from '../../context/themeContext';
+import { useAuth } from '../../context/authContext';
+import { logoutService } from '../../services/dataService';
+import type { ApiError } from '../../services/authService';
 
 type Props = {
   children: ReactNode;
@@ -35,6 +38,21 @@ function MainLayout({ children }: Props) {
   ];
 
   const { theme, setTheme } = useTheme();
+  const { user, logout } = useAuth();
+  const displayName = user?.name ?? 'Username';
+
+  const handleLogout = async () => {
+    try {
+      await logoutService();
+      logout();
+    } catch (err) {
+      const apiErr = err as ApiError;
+      console.error(apiErr);
+      if (apiErr.status === 401) {
+        logout();
+      }
+    }
+  };
 
   return (
     <>
@@ -78,21 +96,25 @@ function MainLayout({ children }: Props) {
           </div>
 
           <div>
-            <Link to="/login">
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="w-full text-left cursor-pointer"
+            >
               <div className="flex bg-special-bg3 text-white px-4 py-3 rounded-md">
                 <div className="mx-auto sm:mx-0 text-primary">
                   <Icon.Logout />
                 </div>
                 <div className="ms-3 hidden sm:block">Logout</div>
               </div>
-            </Link>
+            </button>
 
             <div className="border my-10 border-b-special-bg"></div>
 
             <div className="flex justify-between items-center">
               <div>Avatar</div>
               <div className="hidden sm:block">
-                Username
+                {displayName}
                 <br />
                 View Profile
               </div>
@@ -106,7 +128,7 @@ function MainLayout({ children }: Props) {
         <div className="flex-1 flex-col flex bg-special-mainBg">
           <header className="border-b border-gray-05 px-6 py-7 flex justify-between items-center">
             <div className="flex items-center">
-              <div className="font-bold text-2xl me-6">Username</div>
+              <div className="font-bold text-2xl me-6">{displayName}</div>
               <div className="text-gray-03 flex items-center">
                 <Icon.ChevronRight size={20} />
                 <span>May 19, 2023</span>
