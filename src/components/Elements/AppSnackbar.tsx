@@ -1,0 +1,34 @@
+import Snackbar from '@mui/material/Snackbar';
+import MuiAlert, { type AlertColor } from '@mui/material/Alert';
+
+interface AppSnackbarProps {
+  open: boolean;
+  message: string;
+  severity?: AlertColor;
+  onClose: () => void;
+}
+
+export default function AppSnackbar({
+  open,
+  message,
+  severity = 'success',
+  onClose,
+}: AppSnackbarProps) {
+  return (
+    <Snackbar
+      open={open}
+      autoHideDuration={4000}
+      onClose={onClose}
+      anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+    >
+      <MuiAlert
+        elevation={6}
+        variant="filled"
+        severity={severity}
+        onClose={onClose}
+      >
+        {message}
+      </MuiAlert>
+    </Snackbar>
+  );
+}

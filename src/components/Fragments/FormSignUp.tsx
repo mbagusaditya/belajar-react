@@ -47,7 +47,7 @@ export default function FormSignUp() {
             />
           </div>
 
-          <Button>Login</Button>
+          <Button type="submit">Sign Up</Button>
         </form>
       </div>
       {/* form end */}

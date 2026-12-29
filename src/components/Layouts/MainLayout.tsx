@@ -1,4 +1,6 @@
-import { type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import type { AlertColor } from '@mui/material/Alert';
+import AppSnackbar from '../Elements/AppSnackbar';
 import Logo from '../Elements/Logo';
 import Input from '../Elements/Input';
 import NotificationsIcon from '@mui/icons-material/Notifications';
@@ -12,6 +14,12 @@ import type { ApiError } from '../../services/authService';
 type Props = {
   children: ReactNode;
 };
+
+interface SnackbarState {
+  open: boolean;
+  message: string;
+  severity: AlertColor;
+}
 
 const themes = [
   { name: 'theme-green', bgcolor: 'bg-[#299D91]', color: '#299D91' },
@@ -40,6 +48,15 @@ function MainLayout({ children }: Props) {
   const { theme, setTheme } = useTheme();
   const { user, logout } = useAuth();
   const displayName = user?.name ?? 'Username';
+  const [snackbar, setSnackbar] = useState<SnackbarState>({
+    open: false,
+    message: '',
+    severity: 'success',
+  });
+
+  const handleCloseSnackbar = () => {
+    setSnackbar((prev) => ({ ...prev, open: false }));
+  };
 
   const handleLogout = async () => {
     try {
@@ -48,6 +65,11 @@ function MainLayout({ children }: Props) {
     } catch (err) {
       const apiErr = err as ApiError;
       console.error(apiErr);
+      setSnackbar({
+        open: true,
+        message: apiErr.msg ?? 'Gagal logout dari server.',
+        severity: 'error',
+      });
       if (apiErr.status === 401) {
         logout();
       }
@@ -68,7 +90,7 @@ function MainLayout({ children }: Props) {
                   key={item.id}
                   to={item.link}
                   className={({ isActive }) =>
-                    `flex px-4 py-3 rounded-md hover:text-white hover:font-bold hover:scale-105 ${
+                    `flex px-4 py-3 rounded-md transition hover:text-white hover:font-bold hover:scale-105 ${
                       isActive
                         ? 'bg-primary text-white font-bold'
                         : 'hover:bg-special-bg3'
@@ -88,7 +110,7 @@ function MainLayout({ children }: Props) {
               {themes.map((t) => (
                 <div
                   key={t.name}
-                  className={`${t.bgcolor} w-6 h-6 rounded-md cursor-pointer mb-2`}
+                  className={`${t.bgcolor} w-6 h-6 rounded-md cursor-pointer hover:scale-105 transition mb-2`}
                   onClick={() => setTheme(t)}
                 ></div>
               ))}
@@ -99,7 +121,7 @@ function MainLayout({ children }: Props) {
             <button
               type="button"
               onClick={handleLogout}
-              className="w-full text-left cursor-pointer"
+              className="w-full text-left cursor-pointer hover:scale-105 transition"
             >
               <div className="flex bg-special-bg3 text-white px-4 py-3 rounded-md">
                 <div className="mx-auto sm:mx-0 text-primary">
@@ -148,6 +170,13 @@ function MainLayout({ children }: Props) {
           <main className="flex-1 px-6 py-4">{children}</main>
         </div>
       </div>
+
+      <AppSnackbar
+        open={snackbar.open}
+        message={snackbar.message}
+        severity={snackbar.severity}
+        onClose={handleCloseSnackbar}
+      />
     </>
   );
 }

@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import type { AlertColor } from '@mui/material/Alert';
+import AppSnackbar from '../components/Elements/AppSnackbar';
 import MainLayout from '../components/Layouts/MainLayout';
 import CardBalance from '../components/Fragments/CardBalance';
 import CardGoal from '../components/Fragments/CardGoal';
@@ -18,33 +20,66 @@ import {
   expensesStatistics,
 } from '../data';
 
+interface SnackbarState {
+  open: boolean;
+  message: string;
+  severity: AlertColor;
+}
+
 function DashboardPage() {
   const { logout } = useAuth();
   const [goals, setGoals] = useState<Goal | null>(null);
+  const [isLoadingGoals, setIsLoadingGoals] = useState(true);
+  const [snackbar, setSnackbar] = useState<SnackbarState>({
+    open: false,
+    message: '',
+    severity: 'success',
+  });
 
-  const fetchGoals = async () => {
-    try {
-      const data = await goalService();
-      setGoals(data ?? null);
-    } catch (err) {
-      const apiErr = err as ApiError;
-      console.error('Gagal mengambil data goals:', apiErr);
-      if (apiErr.status === 401) {
-        logout();
-      }
-    }
+  const handleCloseSnackbar = () => {
+    setSnackbar((prev) => ({ ...prev, open: false }));
   };
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    void fetchGoals();
-  }, []);
+    let active = true;
+
+    const loadGoals = async () => {
+      try {
+        const data = await goalService();
+        if (!active) return;
+        setGoals(data ?? null);
+      } catch (err) {
+        if (!active) return;
+        const apiErr = err as ApiError;
+        const message = apiErr.msg ?? 'Gagal mengambil data goals.';
+        console.error('Gagal mengambil data goals:', apiErr);
+        setSnackbar({
+          open: true,
+          message,
+          severity: 'error',
+        });
+        if (apiErr.status === 401) {
+          logout();
+        }
+      } finally {
+        if (active) {
+          setIsLoadingGoals(false);
+        }
+      }
+    };
+
+    void loadGoals();
+
+    return () => {
+      active = false;
+    };
+  }, [logout]);
 
   // Gabungkan data dummy agar field layout lain tetap ada, lalu timpa present_amount & target_amount dari API
   const goalData = {
     ...dummyGoals,
-    present_amount: goals?.present_amount ?? dummyGoals.presentAmount,
-    target_amount: goals?.target_amount ?? dummyGoals.targetAmount,
+    presentAmount: goals?.present_amount ?? dummyGoals.presentAmount,
+    targetAmount: goals?.target_amount ?? dummyGoals.targetAmount,
   };
 
   return (
@@ -54,7 +89,7 @@ function DashboardPage() {
           <CardBalance data={balances} />
         </div>
         <div className="md:col-span-12 lg:col-span-4">
-          <CardGoal data={goalData} />
+          <CardGoal data={goalData} isLoading={isLoadingGoals} />
         </div>
         <div className="md:col-span-12 lg:col-span-4">
           <CardUpcomingBill data={bills} />
@@ -69,6 +104,13 @@ function DashboardPage() {
           <CardExpenseBreakdown data={expensesBreakdowns} />
         </div>
       </div>
+
+      <AppSnackbar
+        open={snackbar.open}
+        message={snackbar.message}
+        severity={snackbar.severity}
+        onClose={handleCloseSnackbar}
+      />
     </MainLayout>
   );
 }

@@ -1,12 +1,30 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import type { AlertColor } from '@mui/material/Alert';
+import AppSnackbar from '../components/Elements/AppSnackbar';
 import GoogleButton from '../components/Elements/GoogleButton';
 import FormSignIn from '../components/Fragments/FormSignIn';
 import AuthLayout from '../components/Layouts/AuthLayout';
 import { useAuth } from '../context/authContext';
 import { loginService, type ApiError } from '../services/authService';
 
+interface SnackbarState {
+  open: boolean;
+  message: string;
+  severity: AlertColor;
+}
+
 export default function SignIn() {
   const { login } = useAuth();
+  const [snackbar, setSnackbar] = useState<SnackbarState>({
+    open: false,
+    message: '',
+    severity: 'success',
+  });
+
+  const handleCloseSnackbar = () => {
+    setSnackbar((prev) => ({ ...prev, open: false }));
+  };
 
   const handleLogin = async (email: string, password: string) => {
     try {
@@ -14,11 +32,22 @@ export default function SignIn() {
       const token = data.accessToken ?? data.refreshToken ?? data.token;
 
       if (token) {
+        setSnackbar({
+          open: true,
+          message: 'Login berhasil',
+          severity: 'success',
+        });
         login(token);
       }
     } catch (err) {
       const apiErr = err as ApiError;
-      console.error(apiErr.msg ?? err);
+      const message = apiErr.msg ?? 'Login gagal. Silakan coba lagi.';
+      console.error(message);
+      setSnackbar({
+        open: true,
+        message,
+        severity: 'error',
+      });
     }
   };
 
@@ -42,6 +71,13 @@ export default function SignIn() {
         </Link>
       </div>
       {/* link end */}
+
+      <AppSnackbar
+        open={snackbar.open}
+        message={snackbar.message}
+        severity={snackbar.severity}
+        onClose={handleCloseSnackbar}
+      />
     </AuthLayout>
   );
 }
