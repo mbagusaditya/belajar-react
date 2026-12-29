@@ -30,7 +30,7 @@ const RequireAuth = ({ children }: GuardProps) => {
 
 const NotRequireAuth = ({ children }: GuardProps) => {
   const { user } = useAuth();
-  if (user) return <Navigate to="/" replace />;
+  if (user) return <Navigate to="/dashboard" replace />;
   return <>{children}</>;
 };
 
